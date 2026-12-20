@@ -1,0 +1,136 @@
+/* هوية نمو (Nomow) — الألوان من دليل الهوية الأولي */
+:root {
+  --primary: #0E7C66;      /* أزرار وعناوين */
+  --primary-dark: #0A5E4D; /* حالة hover فقط */
+  --accent: #F2A541;       /* لمسات زخرفية فقط — ممنوع كنص على خلفية فاتحة */
+  --bg: #F8F6F1;
+  --text: #1F2A37;
+  --white: #FFFFFF;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 17px;
+}
+img { max-width: 100%; display: block; }
+.wrap { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+
+h1, h2, h3 { color: var(--primary); line-height: 1.4; margin: 0 0 .6rem; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); }
+h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: .5rem;
+  border-radius: 4px;
+  background: var(--accent);
+}
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1rem; }
+
+/* أزرار */
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  padding: .8rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  transition: background .2s, color .2s;
+}
+.btn:hover, .btn:focus-visible { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn-small { padding: .45rem 1.1rem; font-size: .95rem; }
+.btn-ghost { background: transparent; color: var(--primary); }
+.btn-ghost:hover, .btn-ghost:focus-visible { background: var(--primary); color: var(--white); }
+.btn-light { background: var(--white); color: var(--primary); border-color: var(--white); }
+.btn-light:hover, .btn-light:focus-visible { background: var(--bg); border-color: var(--bg); color: var(--primary-dark); }
+
+/* الترويسة */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid rgba(31, 42, 55, .08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: .5rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand img { width: 56px; height: 56px; }
+.brand-name { color: var(--primary); font-weight: 800; font-size: 1.6rem; }
+
+/* البطل */
+.hero { padding: clamp(2.5rem, 8vw, 5rem) 0; }
+.lead { font-size: 1.15rem; max-width: 44rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
+
+/* الأقسام */
+.section { padding: clamp(2rem, 6vw, 4rem) 0; }
+.section-alt { background: var(--white); }
+
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1.5rem; }
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  border-top: 4px solid var(--primary);
+  box-shadow: 0 2px 10px rgba(31, 42, 55, .06);
+}
+.card p { margin: 0; }
+
+.features { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .9rem; }
+.features li { position: relative; padding-inline-start: 1.8rem; }
+.features li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: .65em;
+  width: .7rem;
+  height: .7rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.steps li { background: var(--white); border-radius: var(--radius); padding: 1.4rem; box-shadow: 0 2px 10px rgba(31, 42, 55, .06); }
+.steps p { margin: 0; }
+.step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 800;
+  margin-bottom: .6rem;
+}
+
+/* دعوة للتواصل */
+.cta { background: var(--primary); color: var(--white); text-align: center; padding: clamp(2.5rem, 7vw, 4.5rem) 0; }
+.cta h2 { color: var(--white); }
+.cta h2::after { margin-inline: auto; }
+.contact-soon { opacity: .9; margin: 0; }
+
+/* التذييل */
+.site-footer { padding: 1.2rem 0; font-size: .9rem; }
+.footer-inner { display: flex; align-items: center; gap: .6rem; justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+[hidden] { display: none !important; }
